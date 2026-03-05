@@ -2,31 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Garfield Character Selector</title>
+    <title>Scooby-Doo Selector</title>
 </head>
 <body>
-
     <select id="characterBox"></select>
     <br><br>
-    
-    <img id="characterImg" src="images/garfield.jpg" width="150" alt="Character">
+    <img id="characterImg" src="images/scooby.jpg" width="150">
 
     <script>
-        const characters = ['Garfield', 'Odie', 'Nermal', 'Pooky', 'Jon'];
+        const characters = ['Scooby', 'Shaggy', 'Velma'];
         const selectBox = document.getElementById('characterBox');
         const characterImg = document.getElementById('characterImg');
 
-        for (let i = 0; i < characters.length; i++) {
+        characters.forEach(name => {
             let option = document.createElement('option');
-            option.text = characters[i];
-            option.value = characters[i];
+            option.text = name;
+            option.value = name;
             selectBox.appendChild(option);
-        }
+        });
 
-        selectBox.addEventListener('change', function() {
+        selectBox.addEventListener('change', () => {
             characterImg.src = 'images/' + selectBox.value + '.jpg';
         });
     </script>
-
 </body>
 </html>
